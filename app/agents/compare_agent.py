@@ -1,0 +1,152 @@
+"""AI 'similar past IPO' verdict — the one place the LLM is used in Phase 3.
+
+The deterministic similarity engine (core/similarity.py) decides WHICH past IPOs
+are comparable and computes their real returns. This agent only writes a short,
+grounded prose verdict on top of that data. It is told to use only the numbers
+provided and never to invent figures or give buy/sell advice.
+
+If the Claude Agent SDK is unavailable, unauthenticated, or errors, we fall back
+to a deterministic template summary so the feature degrades gracefully rather
+than breaking — and the response says which path produced it.
+"""
+
+from __future__ import annotations
+
+import glob
+import logging
+import os
+from pathlib import Path
+from typing import Optional
+
+from app.core import calculations as calc
+
+logger = logging.getLogger(__name__)
+
+_SYSTEM_PROMPT = (
+    "You are a neutral equity IPO analyst. You will be given an upcoming Indian "
+    "IPO and a table of the most similar past IPOs with their ACTUAL returns. "
+    "Write a concise 2-3 sentence verdict on what the comparable set suggests. "
+    "Rules: use ONLY the numbers provided; never invent prices, targets, dates, "
+    "or subscription/GMP figures; do not give buy/sell/hold advice or a price "
+    "target; note explicitly when the comparables disagree or the sample is tiny."
+)
+
+
+def _find_cli() -> Optional[str]:
+    """Locate the latest claude.exe the SDK should drive (version-robust)."""
+    base = Path(os.path.expanduser("~")) / "AppData/Roaming/Claude/claude-code"
+    candidates = glob.glob(str(base / "*" / "claude.exe"))
+    if not candidates:
+        return None
+
+    def ver_key(p: str):
+        try:
+            return tuple(int(x) for x in Path(p).parent.name.split("."))
+        except ValueError:
+            return (0,)
+
+    return max(candidates, key=ver_key)
+
+
+def _stats(similar: list[dict]) -> dict:
+    listing = [r.get("listing_gain") for r in similar]
+    current = [r.get("current_return") for r in similar]
+    return {
+        "n": len(similar),
+        "median_listing": calc.median_or_none(listing),
+        "median_current": calc.median_or_none(current),
+        "pct_positive_listing": calc.pct_positive(listing),
+    }
+
+
+def _table(similar: list[dict]) -> str:
+    lines = ["company | sector | issue_size_cr | listing_gain% | return_since_issue% | similarity"]
+    for r in similar:
+        lines.append(
+            f"{r.get('company')} | {r.get('sector')} | {r.get('issue_size_cr')} | "
+            f"{r.get('listing_gain')} | {r.get('current_return')} | {r.get('similarity')}"
+        )
+    return "\n".join(lines)
+
+
+def _fallback_verdict(upcoming: dict, similar: list[dict], stats: dict) -> str:
+    if not similar:
+        return (
+            "No closely comparable past IPOs were found in the dataset, so no "
+            "peer-based read is available yet."
+        )
+    ml = stats["median_listing"]
+    mc = stats["median_current"]
+    pp = stats["pct_positive_listing"]
+    parts = [
+        f"Across {stats['n']} comparable past IPO(s) in {upcoming.get('sector')}, "
+        f"the median listing gain was {ml if ml is not None else 'n/a'}% and the "
+        f"median return since issue was {mc if mc is not None else 'n/a'}%."
+    ]
+    if pp is not None:
+        parts.append(f"{pp:.0f}% of them opened above their issue price.")
+    parts.append("(Deterministic summary — AI verdict unavailable.)")
+    return " ".join(parts)
+
+
+async def generate_verdict(upcoming: dict, similar: list[dict], model: str = "sonnet") -> dict:
+    """Return {'verdict', 'source', 'model', 'stats'} for an upcoming IPO."""
+    stats = _stats(similar)
+    result = {"stats": stats, "model": None, "source": "fallback"}
+
+    if not similar:
+        result["verdict"] = _fallback_verdict(upcoming, similar, stats)
+        return result
+
+    try:
+        from claude_agent_sdk import (
+            AssistantMessage,
+            ClaudeAgentOptions,
+            TextBlock,
+            query,
+        )
+    except ImportError:
+        logger.info("claude_agent_sdk not installed; using fallback verdict")
+        result["verdict"] = _fallback_verdict(upcoming, similar, stats)
+        return result
+
+    cli = _find_cli()
+    if not cli:
+        logger.warning("claude.exe not found; using fallback verdict")
+        result["verdict"] = _fallback_verdict(upcoming, similar, stats)
+        return result
+
+    prompt = (
+        f"UPCOMING IPO: {upcoming.get('company')} | sector {upcoming.get('sector')} "
+        f"| board {upcoming.get('board')} | issue size ~Rs{upcoming.get('issue_size_cr')} cr\n\n"
+        f"MOST SIMILAR PAST IPOs (actual outcomes):\n{_table(similar)}\n\n"
+        "Write the 2-3 sentence verdict."
+    )
+    options = ClaudeAgentOptions(
+        system_prompt=_SYSTEM_PROMPT,
+        model=model,
+        allowed_tools=[],
+        max_turns=1,
+        permission_mode="bypassPermissions",
+        cli_path=cli,
+    )
+
+    try:
+        text = ""
+        async for msg in query(prompt=prompt, options=options):
+            if isinstance(msg, AssistantMessage):
+                for block in msg.content:
+                    if isinstance(block, TextBlock):
+                        text += block.text
+        text = text.strip()
+        if text:
+            result["verdict"] = text
+            result["source"] = "ai"
+            result["model"] = model
+            return result
+        logger.warning("Empty AI verdict; using fallback")
+    except Exception as exc:  # auth expired, timeout, subprocess error, etc.
+        logger.warning("AI verdict failed (%s); using fallback", exc)
+
+    result["verdict"] = _fallback_verdict(upcoming, similar, stats)
+    return result

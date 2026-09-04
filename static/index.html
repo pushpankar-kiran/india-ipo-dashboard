@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>India IPO Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <div class="title">
+        <span class="dot"></span>
+        <div>
+          <h1>India IPO Performance</h1>
+          <p id="subtitle">Loading dataset…</p>
+        </div>
+      </div>
+      <label class="bench-toggle">
+        <input type="checkbox" id="benchToggle">
+        <span>Benchmark-adjusted</span>
+      </label>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="upcoming" id="upcoming" aria-label="Upcoming IPOs">
+      <div class="sec-title">
+        <h2>Upcoming IPOs</h2>
+        <span class="hint">Select a card to compare it against similar past IPOs</span>
+      </div>
+      <div class="up-grid" id="upGrid"></div>
+    </section>
+
+    <section class="pulse" id="pulse" aria-label="Market pulse">
+      <div class="pulse-head">
+        <h2>Market Pulse</h2>
+        <button type="button" id="pulseToggle" class="pulse-toggle" aria-expanded="true">Hide</button>
+      </div>
+      <div id="pulseBody">
+        <div class="tiles" id="tiles"></div>
+        <div class="pulse-grid">
+          <div class="pulse-card">
+            <h3>By listing year</h3>
+            <div class="ptable-wrap"><table class="ptable" id="byYear"></table></div>
+          </div>
+          <div class="pulse-card">
+            <h3>By sector</h3>
+            <div class="ptable-wrap"><table class="ptable" id="bySector"></table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <form class="filters" id="filters" autocomplete="off">
+      <input type="search" id="q" placeholder="Search company…" aria-label="Search company">
+      <select id="sector" aria-label="Sector"><option value="">All sectors</option></select>
+      <select id="year" aria-label="Listing year"><option value="">All years</option></select>
+      <select id="board" aria-label="Board">
+        <option value="">Board: all</option>
+        <option value="mainboard">Mainboard</option>
+        <option value="sme">SME</option>
+      </select>
+      <select id="size_band" aria-label="Issue size band"><option value="">All sizes</option></select>
+      <select id="bucket" aria-label="Time bucket"><option value="">All time</option></select>
+      <select id="sort" aria-label="Sort by">
+        <option value="recent">Most recent</option>
+        <option value="best">Best performer</option>
+        <option value="worst">Worst performer</option>
+        <option value="listing_gain">Highest listing gain</option>
+        <option value="gmp">Highest GMP</option>
+        <option value="subscription">Highest subscription</option>
+      </select>
+      <button type="button" id="reset" class="reset">Reset</button>
+    </form>
+
+    <div class="tablewrap">
+      <table id="table">
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Sector</th>
+            <th class="num">Issue ₹</th>
+            <th class="num">Listing</th>
+            <th class="num">Listing gain</th>
+            <th class="num" id="colReturn">Since issue</th>
+            <th class="num">Size</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <p class="empty" id="empty" hidden>No IPOs match these filters.</p>
+    </div>
+  </div>
+
+  <!-- Detail drawer -->
+  <div class="drawer-backdrop" id="backdrop" hidden></div>
+  <aside class="drawer" id="drawer" hidden aria-label="IPO detail">
+    <button class="drawer-close" id="drawerClose" aria-label="Close">✕</button>
+    <div id="drawerBody"></div>
+  </aside>
+
+  <footer class="foot">
+    <div class="wrap">
+      Prices &amp; fundamentals via yfinance · Seed issue prices are public-record starting data — verify before relying on them.
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

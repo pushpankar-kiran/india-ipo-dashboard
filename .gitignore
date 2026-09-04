@@ -1,0 +1,25 @@
+# Secrets / config — never commit
+.env
+*.env
+!.env.example
+
+# Local database & caches
+*.db
+*.sqlite3
+.cache/
+price_cache/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

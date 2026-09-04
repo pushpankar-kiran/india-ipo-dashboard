@@ -1,0 +1,58 @@
+[
+  {
+    "company": "National Stock Exchange (NSE)",
+    "sector": "Financials / Capital Markets",
+    "board": "mainboard",
+    "issue_size_cr": 10000,
+    "status": "announced",
+    "notes": "Long-anticipated listing. Issue size is a public estimate — verify."
+  },
+  {
+    "company": "Jio Platforms (Reliance Jio)",
+    "sector": "Telecom",
+    "board": "mainboard",
+    "issue_size_cr": 40000,
+    "status": "announced",
+    "notes": "Expected mega-IPO. Issue size is a rough public estimate — verify."
+  },
+  {
+    "company": "PhonePe",
+    "sector": "Financials / Fintech",
+    "board": "mainboard",
+    "issue_size_cr": 12000,
+    "status": "announced",
+    "notes": "Filing expected. Issue size is a public estimate — verify."
+  },
+  {
+    "company": "Razorpay",
+    "sector": "Financials / Fintech",
+    "board": "mainboard",
+    "issue_size_cr": 6000,
+    "status": "announced",
+    "notes": "Redomiciled to India ahead of a planned listing. Estimate — verify."
+  },
+  {
+    "company": "Zepto",
+    "sector": "Consumer / Food Tech",
+    "board": "mainboard",
+    "issue_size_cr": 5000,
+    "status": "announced",
+    "notes": "Quick-commerce; comparable to Swiggy/Zomato. Estimate — verify."
+  },
+  {
+    "company": "OYO (Oravel Stays)",
+    "sector": "Consumer / Hospitality",
+    "board": "mainboard",
+    "issue_size_cr": 8000,
+    "status": "announced",
+    "notes": "Prior DRHP withdrawn; refiling expected. Estimate — verify."
+  },
+  {
+    "company": "Flipkart",
+    "sector": "Consumer / Retail",
+    "board": "mainboard",
+    "issue_size_cr": 10000,
+    "status": "announced",
+    "notes": "Reported to be planning an India listing. Estimate — verify."
+  }
+]
