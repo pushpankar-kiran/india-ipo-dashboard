@@ -1,10 +1,23 @@
 # India IPO Performance Dashboard
 
-Track historical IPO performance, benchmark-adjusted against the Nifty 50, and
-(in later phases) compare upcoming IPOs against the past ones that resemble them.
+[![CI](https://github.com/pushpankar-kiran/india-ipo-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/pushpankar-kiran/india-ipo-dashboard/actions/workflows/ci.yml)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Code style: FastAPI](https://img.shields.io/badge/API-FastAPI-009688.svg)](https://fastapi.tiangolo.com/)
 
-This repository is being built in phases per [`india-ipo-dashboard-spec.md`](india-ipo-dashboard-spec.md).
-**You are looking at Phase 1.**
+Track historical IPO performance, benchmark-adjusted against the Nifty 50,
+compare upcoming IPOs against the past ones that resemble them, and get an
+AI-written verdict grounded in those comparables.
+
+Built in phases per [`india-ipo-dashboard-spec.md`](india-ipo-dashboard-spec.md).
+**Phases 1–3 are complete** (100+ IPOs, tested core, analytics, and the AI
+comparison layer).
+
+## Screenshots
+
+| Dashboard & Market Pulse | Price timeline & fundamentals | AI "similar past IPO" verdict |
+|---|---|---|
+| ![Dashboard](docs/screenshots/01-dashboard.png) | ![IPO detail](docs/screenshots/02-detail.png) | ![AI verdict](docs/screenshots/03-ai-verdict.png) |
 
 ## Architecture
 
