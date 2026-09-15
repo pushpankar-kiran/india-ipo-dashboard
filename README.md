@@ -101,3 +101,15 @@ hardcoded, and `.env` is git-ignored from the first commit.
 | `BENCHMARK_TICKER` | `^NSEI` | Benchmark index (Nifty 50) |
 | `PRICE_MAX_AGE_HOURS` | `24` | Cache staleness threshold |
 | `HOST` / `PORT` | `127.0.0.1` / `8000` | Server bind |
+
+## Disclaimer
+
+This is a personal analytics project, **not investment advice**. Post-listing
+prices come from Yahoo Finance; issue prices, issue sizes and dates in the seed
+dataset are hand-curated from public records and should be verified against a
+primary source before being relied upon. The AI "similar past IPO" verdict is a
+grounded summary of historical comparables, not a recommendation or forecast.
+
+## License
+
+[MIT](LICENSE) © 2026 Pushpankar Kiran
