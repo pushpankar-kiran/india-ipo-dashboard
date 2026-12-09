@@ -3,6 +3,19 @@
 All notable changes to this project are documented here.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.4.0] — 2026-12 — Trustworthiness: validation, freshness & transparency
+
+### Added
+- **Validation layer** (`app/core/validation.py`): every record is checked for
+  consistency at load/refresh time, including a cross-check of each hand-entered
+  issue price against the actual listing-day price from yfinance. Failures
+  surface as visible "needs review" flags.
+- **Automatic price freshness**: stale rows (>24h) refresh in the background on
+  server startup; `python -m app.data.refresh` re-fetches stale rows on demand
+  (`--all` forces every row). The UI shows a "prices as of …" timestamp.
+- **Transparency**: a confidence badge (high/review/low) and data provenance in
+  the detail drawer, plus a `GET /api/data-quality` report.
+
 ## [0.3.0] — 2026-09 — Phase 3: Upcoming module & AI comparison
 
 ### Added

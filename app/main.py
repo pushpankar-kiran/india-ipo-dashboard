@@ -5,6 +5,8 @@ Serves the JSON API under /api and the static dashboard at /.
 
 from __future__ import annotations
 
+import logging
+import threading
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -15,7 +17,9 @@ from app.api.routes import router as api_router
 from app.config import settings
 from app.db import init_db
 
-app = FastAPI(title="India IPO Performance Dashboard", version="0.1.0")
+logger = logging.getLogger("app")
+
+app = FastAPI(title="India IPO Performance Dashboard", version="0.4.0")
 
 # Phase 1 is a local single-origin app. Keep CORS restrictive rather than "*".
 app.add_middleware(
@@ -28,9 +32,23 @@ app.add_middleware(
 app.include_router(api_router)
 
 
+def _refresh_stale_prices() -> None:
+    """Best-effort: refresh any rows whose cached prices are stale, off-thread."""
+    try:
+        from app.data.refresh import refresh_prices
+
+        refreshed, total = refresh_prices(force=False)
+        if refreshed:
+            logger.info("Startup refresh: updated %d/%d stale rows", refreshed, total)
+    except Exception as exc:  # never let a refresh failure affect serving
+        logger.warning("Startup price refresh skipped: %s", exc)
+
+
 @app.on_event("startup")
 def _startup() -> None:
     init_db()
+    # Keep "current price" fresh without blocking startup or a manual re-seed.
+    threading.Thread(target=_refresh_stale_prices, daemon=True).start()
 
 
 @app.get("/health")

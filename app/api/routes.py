@@ -17,6 +17,7 @@ from app.agents import compare_agent
 from app.core import analytics as analytics_svc
 from app.core import calculations as calc
 from app.core import similarity as sim
+from app.core import validation as validation_svc
 from app.core.models import IPO, UpcomingIPO
 from app.db import get_session
 
@@ -32,6 +33,12 @@ def _current(ipo: IPO) -> dict:
 
 def _listing(ipo: IPO) -> dict:
     return ipo.checkpoints.get("listing_open", {}) if ipo.checkpoints else {}
+
+
+def _confidence(ipo: IPO) -> str:
+    if ipo.price_source != "yfinance":
+        return "low"
+    return "review" if ipo.needs_review else "high"
 
 
 def _summary(ipo: IPO) -> dict:
@@ -55,6 +62,8 @@ def _summary(ipo: IPO) -> dict:
         "gmp_listing_eve": ipo.gmp_listing_eve,
         "subscription_overall": ipo.subscription_overall,
         "price_source": ipo.price_source,
+        "confidence": _confidence(ipo),
+        "review_count": len(ipo.needs_review or []),
     }
 
 
@@ -253,15 +262,49 @@ def analytics(session: Session = Depends(get_session)) -> dict:
 
 @router.get("/meta")
 def meta(session: Session = Depends(get_session)) -> dict:
-    """Distinct values for building filter dropdowns."""
+    """Distinct values for building filter dropdowns, plus data freshness."""
     ipos = list(session.exec(select(IPO)))
     sectors = sorted({i.sector for i in ipos if i.sector})
     years = sorted({i.listing_date.year for i in ipos if i.listing_date}, reverse=True)
     bands = [b for b in ["<100Cr", "100-500Cr", "500-1000Cr", "1000Cr+"]]
+    refreshes = [i.last_price_refresh for i in ipos if i.last_price_refresh]
     return {
         "sectors": sectors,
         "years": years,
         "size_bands": bands,
         "buckets": list(_BUCKET_DAYS.keys()),
         "total": len(ipos),
+        "prices_as_of": max(refreshes).isoformat() if refreshes else None,
+        "needs_review_count": sum(1 for i in ipos if i.needs_review),
+    }
+
+
+@router.get("/data-quality")
+def data_quality(session: Session = Depends(get_session)) -> dict:
+    """Transparency report: coverage, freshness, and every flagged record."""
+    ipos = list(session.exec(select(IPO)))
+    total = len(ipos)
+    priced = [i for i in ipos if i.price_source == "yfinance"]
+    flagged = [i for i in ipos if i.needs_review]
+    refreshes = [i.last_price_refresh for i in ipos if i.last_price_refresh]
+    return {
+        "total": total,
+        "with_live_prices": len(priced),
+        "with_issue_size": sum(1 for i in ipos if i.issue_size_cr is not None),
+        "flagged_count": len(flagged),
+        "prices_as_of": max(refreshes).isoformat() if refreshes else None,
+        "oldest_price_refresh": min(refreshes).isoformat() if refreshes else None,
+        "confidence_breakdown": {
+            "high": sum(1 for i in ipos if _confidence(i) == "high"),
+            "review": sum(1 for i in ipos if _confidence(i) == "review"),
+            "low": sum(1 for i in ipos if _confidence(i) == "low"),
+        },
+        "flagged": [
+            {"company": i.company, "ticker": i.ticker, "issues": i.needs_review}
+            for i in flagged
+        ],
+        "provenance": {
+            "prices_and_fundamentals": "yfinance (live market data)",
+            "issue_price_size_dates": "hand-curated from public records (verify before relying)",
+        },
     }

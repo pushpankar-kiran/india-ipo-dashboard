@@ -24,10 +24,8 @@ from pathlib import Path
 
 from sqlmodel import Session, select
 
-from app.config import settings
-from app.core import fundamentals as fund_svc
-from app.core import prices as price_svc
 from app.core.models import IPO, Board, UpcomingIPO
+from app.data.refresh import enrich
 from app.db import engine, init_db
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -70,24 +68,10 @@ def load_seed(refresh_prices: bool = True) -> None:
             ipo.close_date = _parse_date(rec.get("close_date"))
 
             if refresh_prices:
-                logger.info("Fetching prices for %s (%s)", ipo.company, ipo.ticker)
-                cps = price_svc.fetch_checkpoints(
-                    ipo.ticker,
-                    ipo.issue_price,
-                    ipo.listing_date,
-                    settings.benchmark_ticker,
-                )
-                if cps:
-                    ipo.checkpoints = cps
-                    ipo.current_price = cps.get("current", {}).get("price")
-                    ipo.price_source = "yfinance"
-                else:
-                    ipo.price_source = "unavailable"
-                ipo.last_price_refresh = datetime.now()
-
-                # Current fundamentals snapshot (best-effort).
-                for key, value in fund_svc.fetch_fundamentals(ipo.ticker).items():
-                    setattr(ipo, key, value)
+                logger.info("Enriching %s (%s)", ipo.company, ipo.ticker)
+            # enrich() fetches prices+fundamentals (when refresh_prices) and
+            # always runs validation to populate ipo.needs_review.
+            enrich(ipo, fetch=refresh_prices)
 
             session.add(ipo)
         session.commit()

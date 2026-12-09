@@ -26,7 +26,8 @@ async function loadMeta() {
   m.size_bands.forEach((b) => band.add(new Option(b, b)));
   const bkt = $("bucket");
   m.buckets.forEach((b) => bkt.add(new Option(`Last ${b}`, b)));
-  $("subtitle").textContent = `${m.total} mainboard IPOs · 2021–2026`;
+  const asOf = m.prices_as_of ? ` · prices as of ${fmtDate(m.prices_as_of)}` : "";
+  $("subtitle").textContent = `${m.total} mainboard IPOs · 2021–2026${asOf}`;
 }
 
 function currentQuery() {
@@ -253,6 +254,9 @@ async function openDrawer(id) {
 
     <div class="d-sec">Sentiment (GMP &amp; subscription)</div>
     <div class="note">GMP and subscription data arrive in Phase 4 via the ingestion agent — empty for now.</div>
+
+    <div class="d-sec">Data &amp; sources</div>
+    ${dataQualityBlock(d)}
   `;
 
   $("drawer").hidden = false;
@@ -278,6 +282,29 @@ function fundamentalsBlock(f) {
   if (allEmpty) return `<div class="note">Yahoo Finance returned no fundamentals for this ticker.</div>`;
   return `<div class="d-kv">${items.map(([k, v]) =>
     `<div class="kv"><div class="k">${k}</div><div class="v">${esc(v)}</div></div>`).join("")}</div>`;
+}
+
+const CONF = {
+  high: ["conf-high", "✓ High confidence"],
+  review: ["conf-review", "⚠ Needs review"],
+  low: ["conf-low", "○ Low (no live prices)"],
+};
+
+function dataQualityBlock(d) {
+  const [cls, label] = CONF[d.confidence] || CONF.low;
+  const asOf = d.last_price_refresh ? fmtDate(d.last_price_refresh) : "—";
+  const flags = (d.needs_review && d.needs_review.length)
+    ? `<ul class="dq-flags">${d.needs_review.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`
+    : "";
+  return `
+    <div class="dq">
+      <span class="conf ${cls}">${label}</span>
+      <table class="dq-table">
+        <tr><td>Prices &amp; fundamentals</td><td>yfinance · live, as of ${asOf}</td></tr>
+        <tr><td>Issue price / size / dates</td><td>hand-curated — cross-checked, verify before relying</td></tr>
+      </table>
+      ${flags}
+    </div>`;
 }
 
 function closeDrawer() {

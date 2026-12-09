@@ -79,6 +79,18 @@ python -m app.data.seed --no-prices  # offline: load records without prices
 
 Re-running is idempotent (IPOs are matched on ticker and updated in place).
 
+### Keeping prices fresh
+
+```bash
+python -m app.data.refresh        # re-fetch only rows with stale prices (>24h)
+python -m app.data.refresh --all  # force-refresh every row
+```
+
+The server also refreshes stale rows automatically on startup (in the
+background), and the UI shows a "prices as of …" timestamp so you always know
+how current the data is. Schedule `python -m app.data.refresh` daily (Windows
+Task Scheduler / cron) to keep it current unattended.
+
 ## Run
 
 ```bash
@@ -96,12 +108,25 @@ pytest
 The calculation core is covered explicitly, including the edge cases the spec
 calls out (missing data, zero base price, single data points).
 
-## Data accuracy
+## Data integrity & transparency
 
-The seed figures (issue price, dates, issue size) come from public records and
-are a **starting point** — verify them against a primary source before relying
-on them. Post-listing prices are pulled live from Yahoo Finance and are as
-accurate as that source.
+Every record is run through a validation layer (`app/core/validation.py`) at
+load and refresh time. The key check **cross-verifies each hand-entered issue
+price against the actual listing-day price from Yahoo Finance** — an implausible
+listing gain almost always means a wrong issue price. Any record that fails a
+check carries visible "needs review" flags instead of being silently trusted.
+
+- Each IPO shows a **confidence** badge (high / review / low) and its data
+  **provenance** in the detail drawer: prices & fundamentals are live from
+  yfinance; issue price / size / dates are hand-curated.
+- `GET /api/data-quality` returns a full transparency report — coverage,
+  freshness, confidence breakdown, and every flagged record.
+
+The seed figures (issue price, dates, issue size) are still a hand-curated
+**starting point** — the cross-check confirms they're *consistent* with live
+prices, not that every rupee is audited. Verify against a primary source before
+relying on them for decisions. Post-listing prices and fundamentals are pulled
+live from Yahoo Finance and are as accurate as that source.
 
 ## Configuration
 
