@@ -29,6 +29,16 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.middleware("http")
+async def _no_cache(request, call_next):
+    # Local tool whose data changes on refresh/re-seed — never let the browser
+    # serve a stale cached page or API response.
+    response = await call_next(request)
+    response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
+    response.headers["Pragma"] = "no-cache"
+    return response
+
+
 app.include_router(api_router)
 
 

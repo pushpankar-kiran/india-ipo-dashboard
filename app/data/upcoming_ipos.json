@@ -10,8 +10,7 @@
     "close_date": "2026-12-07",
     "expected_listing_date": "2026-12-10",
     "status": "Listing 10 Dec",
-    "gmp": 215,
-    "notes": "Closed (bid 3-7 Dec 2026), 100% offer-for-sale; lists 10 Dec. GMP ~33% on close. Verify on NSE/BSE."
+    "notes": "Closed (bid 3-7 Dec 2026), 100% OFS; lists 10 Dec. Verify on NSE/BSE."
   },
   {
     "company": "Integris Medtech",
@@ -27,59 +26,94 @@
     "notes": "Closed (bid 4-8 Dec 2026); fresh ~Rs600cr + OFS ~Rs513cr; lists 11 Dec. Verify on NSE/BSE."
   },
   {
-    "company": "Razorpay",
+    "company": "Mehta Hitech Industries",
+    "sector": "Industrials / Machinery",
+    "board": "mainboard",
+    "price_band_min": 225,
+    "price_band_max": 240,
+    "issue_size_cr": 154,
+    "open_date": "2026-12-08",
+    "close_date": "2026-12-10",
+    "expected_listing_date": "2026-12-15",
+    "status": "Closes 10 Dec",
+    "notes": "Open; 100% fresh issue (CNC/laser machinery, Ahmedabad). Verify on NSE/BSE."
+  },
+  {
+    "company": "Milestone Gears",
+    "sector": "Automobile / Auto Ancillary",
+    "board": "mainboard",
+    "price_band_min": 211,
+    "price_band_max": 222,
+    "issue_size_cr": 975,
+    "open_date": "2026-12-08",
+    "close_date": "2026-12-10",
+    "expected_listing_date": "2026-12-15",
+    "status": "Closes 10 Dec",
+    "notes": "Open; fresh ~Rs800cr + OFS ~Rs175cr (auto gears). Verify on NSE/BSE."
+  },
+  {
+    "company": "InCred Holdings",
+    "sector": "Financials / NBFC",
+    "board": "mainboard",
+    "price_band_min": 123,
+    "price_band_max": 130,
+    "issue_size_cr": 1494,
+    "open_date": "2026-12-09",
+    "close_date": "2026-12-11",
+    "expected_listing_date": "2026-12-16",
+    "status": "Closes 11 Dec",
+    "notes": "Open; fresh ~Rs750cr + OFS ~Rs744cr (InCred Finance). Verify on NSE/BSE."
+  },
+  {
+    "company": "Veritas Finance",
+    "sector": "Financials / NBFC",
+    "board": "mainboard",
+    "price_band_min": 333,
+    "price_band_max": 351,
+    "issue_size_cr": 1184,
+    "open_date": "2026-12-09",
+    "close_date": "2026-12-11",
+    "expected_listing_date": "2026-12-16",
+    "status": "Closes 11 Dec",
+    "notes": "Open; fresh ~Rs900cr + OFS ~Rs284cr (small-ticket lending). Verify on NSE/BSE."
+  },
+  {
+    "company": "Social Worth Technologies (Fibe)",
     "sector": "Financials / Fintech",
     "board": "mainboard",
-    "issue_size_cr": 5500,
-    "status": "Confidential filing",
-    "notes": "Confidentially filed with SEBI; ~Rs5,000-6,000cr targeted around end-2026. Estimate - verify."
+    "price_band_min": 170,
+    "price_band_max": 179,
+    "issue_size_cr": 1419,
+    "open_date": "2026-12-10",
+    "close_date": "2026-12-14",
+    "expected_listing_date": "2026-12-17",
+    "status": "Closes 14 Dec",
+    "notes": "Fibe parent (digital lending); fresh ~Rs750cr + OFS ~Rs668cr. Verify on NSE/BSE."
   },
   {
-    "company": "Zepto",
-    "sector": "Consumer / Food Tech",
+    "company": "Lalbaba Engineering",
+    "sector": "Industrials / Engineering",
     "board": "mainboard",
-    "issue_size_cr": 5000,
-    "status": "DRHP filed",
-    "notes": "DRHP / confidential filing done; timing under review (was targeted H2 2026). Estimate - verify."
+    "price_band_min": 400,
+    "price_band_max": 422,
+    "issue_size_cr": 967,
+    "open_date": "2026-12-10",
+    "close_date": "2026-12-14",
+    "expected_listing_date": "2026-12-17",
+    "status": "Closes 14 Dec",
+    "notes": "Fresh ~Rs680cr + OFS ~Rs287cr. Verify on NSE/BSE."
   },
   {
-    "company": "PhonePe",
-    "sector": "Financials / Fintech",
-    "board": "mainboard",
-    "issue_size_cr": 12000,
-    "status": "DRHP filed (paused)",
-    "notes": "Updated DRHP filed early 2026; listing reportedly paused on market volatility, H2 2026 under review. Estimate - verify."
-  },
-  {
-    "company": "National Stock Exchange (NSE)",
-    "sector": "Financials / Capital Markets",
-    "board": "mainboard",
-    "issue_size_cr": 10000,
-    "status": "Awaited",
-    "notes": "Long-anticipated; awaiting regulatory clearance, no firm date. Estimate - verify."
-  },
-  {
-    "company": "Jio Platforms (Reliance Jio)",
-    "sector": "Telecom",
-    "board": "mainboard",
-    "issue_size_cr": 40000,
-    "status": "Awaited",
-    "notes": "Expected mega-IPO; no firm date announced. Rough estimate - verify."
-  },
-  {
-    "company": "OYO (Oravel Stays)",
+    "company": "Oravel Stays (OYO)",
     "sector": "Consumer / Hospitality",
     "board": "mainboard",
-    "issue_size_cr": 8000,
-    "status": "Refiling expected",
-    "notes": "Prior DRHP withdrawn; refiling expected. Estimate - verify."
-  },
-  {
-    "company": "Flipkart",
-    "sector": "Consumer / Retail",
-    "board": "mainboard",
-    "issue_size_cr": 15000,
-    "status": "Deferred",
-    "notes": "India listing reportedly deferred (post-FY27); ~Rs15,000cr+ when it proceeds. Estimate - verify."
+    "price_band_min": 12,
+    "price_band_max": 13,
+    "issue_size_cr": 3350,
+    "open_date": "2026-12-11",
+    "close_date": "2026-12-15",
+    "expected_listing_date": "2026-12-18",
+    "status": "Closes 15 Dec",
+    "notes": "100% fresh issue (down from Rs6,650cr first draft). Verify on NSE/BSE."
   }
 ]

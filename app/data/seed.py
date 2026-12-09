@@ -86,11 +86,14 @@ def load_upcoming() -> None:
     records = json.loads(UPCOMING_FILE.read_text(encoding="utf-8"))
     logger.info("Loaded %d upcoming records", len(records))
     with Session(engine) as session:
+        # The upcoming list is volatile (IPOs open, close, and drop off weekly),
+        # so replace it wholesale rather than upserting — this removes entries no
+        # longer in the file instead of leaving them as stale orphans.
+        for old in session.exec(select(UpcomingIPO)).all():
+            session.delete(old)
+        session.commit()
         for rec in records:
-            existing = session.exec(
-                select(UpcomingIPO).where(UpcomingIPO.company == rec["company"])
-            ).first()
-            ipo = existing or UpcomingIPO(company=rec["company"])
+            ipo = UpcomingIPO(company=rec["company"])
             ipo.company = rec["company"]
             ipo.sector = rec.get("sector", "Uncategorised")
             ipo.board = Board(rec.get("board", "mainboard"))
