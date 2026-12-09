@@ -113,32 +113,46 @@ function renderPulseTable(el, headers, rows, rawFirst = false) {
 // ---- upcoming IPOs + AI comparison ----
 const upcomingById = {};
 
+function makeUpcomingCard(u) {
+  upcomingById[u.id] = u;
+  const top = u.similar[0];
+  const badge = u.phase === "upcoming" && u.open_date
+    ? "Opens " + fmtDate(u.open_date)
+    : u.status;
+  const card = document.createElement("button");
+  card.className = "up-card";
+  card.type = "button";
+  card.innerHTML = `
+    <span class="status">${esc(badge)}</span>
+    <h3>${esc(u.company)}</h3>
+    <div class="usec">${esc(u.sector)}</div>
+    <div class="umeta">
+      <span>${u.issue_size_cr ? "~₹" + fmtNum(u.issue_size_cr) + " Cr" : "size TBD"}</span>
+      <span class="match">${top ? u.similar.length + " similar ›" : "no match"}</span>
+    </div>`;
+  card.addEventListener("click", () => openUpcomingDrawer(u.id));
+  return card;
+}
+
 async function loadUpcoming() {
   const data = await (await fetch("/api/upcoming")).json();
-  const grid = $("upGrid");
-  grid.innerHTML = "";
-  $("upcoming").hidden = false;
-  if (!data.count) {
-    grid.innerHTML = `<div class="note">No IPOs are open for subscription right now. Check back when the next one opens.</div>`;
-    return;
+  const open = data.results.filter((r) => r.phase === "open");
+  const upcoming = data.results.filter((r) => r.phase === "upcoming");
+
+  const openGrid = $("openGrid");
+  openGrid.innerHTML = "";
+  $("openSec").hidden = false;
+  if (open.length) open.forEach((u) => openGrid.appendChild(makeUpcomingCard(u)));
+  else openGrid.innerHTML = `<div class="note">No IPOs are open for subscription right now.</div>`;
+
+  const upGrid = $("upcomingGrid");
+  upGrid.innerHTML = "";
+  if (upcoming.length) {
+    upcoming.forEach((u) => upGrid.appendChild(makeUpcomingCard(u)));
+    $("upcomingSec").hidden = false;
+  } else {
+    $("upcomingSec").hidden = true;
   }
-  data.results.forEach((u) => {
-    upcomingById[u.id] = u;
-    const top = u.similar[0];
-    const card = document.createElement("button");
-    card.className = "up-card";
-    card.type = "button";
-    card.innerHTML = `
-      <span class="status">${esc(u.status)}</span>
-      <h3>${esc(u.company)}</h3>
-      <div class="usec">${esc(u.sector)}</div>
-      <div class="umeta">
-        <span>${u.issue_size_cr ? "~₹" + fmtNum(u.issue_size_cr) + " Cr" : "size TBD"}</span>
-        <span class="match">${top ? u.similar.length + " similar ›" : "no match"}</span>
-      </div>`;
-    card.addEventListener("click", () => openUpcomingDrawer(u.id));
-    grid.appendChild(card);
-  });
 }
 
 function openUpcomingDrawer(id) {

@@ -235,6 +235,7 @@ def _upcoming_summary(u: UpcomingIPO, similar: list[dict]) -> dict:
             u.expected_listing_date.isoformat() if u.expected_listing_date else None
         ),
         "status": u.status,
+        "phase": _phase(u),
         "gmp": u.gmp,
         "subscription_overall": u.subscription_overall,
         "notes": u.notes,
@@ -243,27 +244,42 @@ def _upcoming_summary(u: UpcomingIPO, similar: list[dict]) -> dict:
     }
 
 
-def _is_open(u: UpcomingIPO) -> bool:
-    """True if the IPO is accepting subscriptions today (open_date..close_date)."""
+def _phase(u: UpcomingIPO) -> str:
+    """Lifecycle phase today: open | upcoming | listing | closed."""
     today = date.today()
-    return bool(u.open_date and u.close_date and u.open_date <= today <= u.close_date)
+    if u.open_date and u.close_date:
+        if u.open_date <= today <= u.close_date:
+            return "open"
+        if today < u.open_date:
+            return "upcoming"
+        # closed for bids
+        if u.expected_listing_date and today <= u.expected_listing_date:
+            return "listing"
+        return "closed"
+    return "upcoming"  # announced, no dates yet
 
 
 @router.get("/upcoming")
 def list_upcoming(
     session: Session = Depends(get_session),
-    show: str = Query("open", description="open = only IPOs open for subscription now; all = every row"),
+    show: str = Query("active", description="active = open + upcoming; all = every row"),
 ) -> dict:
     ups = list(session.exec(select(UpcomingIPO)))
-    if show != "all":
-        ups = [u for u in ups if _is_open(u)]
     candidates = _candidate_rows(session)
     results = [
         _upcoming_summary(u, sim.rank_similar(_upcoming_target(u), candidates, n=5))
         for u in ups
     ]
-    # Soonest to close first.
-    results.sort(key=lambda r: (r["close_date"] is None, r["close_date"] or ""))
+    if show != "all":
+        results = [r for r in results if r["phase"] in ("open", "upcoming")]
+    # Open ones first (soonest to close), then upcoming (soonest to open).
+    order = {"open": 0, "upcoming": 1, "listing": 2, "closed": 3}
+    results.sort(
+        key=lambda r: (
+            order.get(r["phase"], 9),
+            (r["close_date"] if r["phase"] == "open" else r["open_date"]) or "",
+        )
+    )
     return {"count": len(results), "results": results}
 
 

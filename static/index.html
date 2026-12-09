@@ -32,12 +32,20 @@
   </header>
 
   <div class="wrap">
-    <section class="upcoming" id="upcoming" aria-label="Upcoming IPOs">
+    <section class="upcoming" id="openSec" aria-label="Open IPOs">
       <div class="sec-title">
         <h2>Open IPOs</h2>
-        <span class="hint">Currently open for subscription · select a card to compare &amp; predict</span>
+        <span class="hint">Open for subscription now · select a card to compare &amp; predict</span>
       </div>
-      <div class="up-grid" id="upGrid"></div>
+      <div class="up-grid" id="openGrid"></div>
+    </section>
+
+    <section class="upcoming" id="upcomingSec" aria-label="Upcoming IPOs" hidden>
+      <div class="sec-title">
+        <h2>Upcoming IPOs</h2>
+        <span class="hint">Announced · not yet open for subscription</span>
+      </div>
+      <div class="up-grid" id="upcomingGrid"></div>
     </section>
 
     <section class="pulse" id="pulse" aria-label="Market pulse">
