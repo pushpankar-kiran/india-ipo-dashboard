@@ -228,6 +228,10 @@ def list_upcoming(session: Session = Depends(get_session)) -> dict:
         _upcoming_summary(u, sim.rank_similar(_upcoming_target(u), candidates, n=5))
         for u in ups
     ]
+    # Soonest-listing (those with an expected date) first; undated names last.
+    results.sort(
+        key=lambda r: (r["expected_listing_date"] is None, r["expected_listing_date"] or "")
+    )
     return {"count": len(results), "results": results}
 
 

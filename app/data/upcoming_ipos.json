@@ -1,58 +1,85 @@
 [
   {
-    "company": "National Stock Exchange (NSE)",
-    "sector": "Financials / Capital Markets",
+    "company": "Encube Ethicals",
+    "sector": "Healthcare / Pharma",
     "board": "mainboard",
-    "issue_size_cr": 10000,
-    "status": "announced",
-    "notes": "Long-anticipated listing. Issue size is a public estimate — verify."
+    "price_band_min": 625,
+    "price_band_max": 657,
+    "issue_size_cr": 2831,
+    "open_date": "2026-12-03",
+    "close_date": "2026-12-07",
+    "expected_listing_date": "2026-12-10",
+    "status": "Listing 10 Dec",
+    "gmp": 215,
+    "notes": "Closed (bid 3-7 Dec 2026), 100% offer-for-sale; lists 10 Dec. GMP ~33% on close. Verify on NSE/BSE."
   },
   {
-    "company": "Jio Platforms (Reliance Jio)",
-    "sector": "Telecom",
+    "company": "Integris Medtech",
+    "sector": "Healthcare / Medtech",
     "board": "mainboard",
-    "issue_size_cr": 40000,
-    "status": "announced",
-    "notes": "Expected mega-IPO. Issue size is a rough public estimate — verify."
-  },
-  {
-    "company": "PhonePe",
-    "sector": "Financials / Fintech",
-    "board": "mainboard",
-    "issue_size_cr": 12000,
-    "status": "announced",
-    "notes": "Filing expected. Issue size is a public estimate — verify."
+    "price_band_min": 450,
+    "price_band_max": 473,
+    "issue_size_cr": 1113,
+    "open_date": "2026-12-04",
+    "close_date": "2026-12-08",
+    "expected_listing_date": "2026-12-11",
+    "status": "Listing 11 Dec",
+    "notes": "Closed (bid 4-8 Dec 2026); fresh ~Rs600cr + OFS ~Rs513cr; lists 11 Dec. Verify on NSE/BSE."
   },
   {
     "company": "Razorpay",
     "sector": "Financials / Fintech",
     "board": "mainboard",
-    "issue_size_cr": 6000,
-    "status": "announced",
-    "notes": "Redomiciled to India ahead of a planned listing. Estimate — verify."
+    "issue_size_cr": 5500,
+    "status": "Confidential filing",
+    "notes": "Confidentially filed with SEBI; ~Rs5,000-6,000cr targeted around end-2026. Estimate - verify."
   },
   {
     "company": "Zepto",
     "sector": "Consumer / Food Tech",
     "board": "mainboard",
     "issue_size_cr": 5000,
-    "status": "announced",
-    "notes": "Quick-commerce; comparable to Swiggy/Zomato. Estimate — verify."
+    "status": "DRHP filed",
+    "notes": "DRHP / confidential filing done; timing under review (was targeted H2 2026). Estimate - verify."
+  },
+  {
+    "company": "PhonePe",
+    "sector": "Financials / Fintech",
+    "board": "mainboard",
+    "issue_size_cr": 12000,
+    "status": "DRHP filed (paused)",
+    "notes": "Updated DRHP filed early 2026; listing reportedly paused on market volatility, H2 2026 under review. Estimate - verify."
+  },
+  {
+    "company": "National Stock Exchange (NSE)",
+    "sector": "Financials / Capital Markets",
+    "board": "mainboard",
+    "issue_size_cr": 10000,
+    "status": "Awaited",
+    "notes": "Long-anticipated; awaiting regulatory clearance, no firm date. Estimate - verify."
+  },
+  {
+    "company": "Jio Platforms (Reliance Jio)",
+    "sector": "Telecom",
+    "board": "mainboard",
+    "issue_size_cr": 40000,
+    "status": "Awaited",
+    "notes": "Expected mega-IPO; no firm date announced. Rough estimate - verify."
   },
   {
     "company": "OYO (Oravel Stays)",
     "sector": "Consumer / Hospitality",
     "board": "mainboard",
     "issue_size_cr": 8000,
-    "status": "announced",
-    "notes": "Prior DRHP withdrawn; refiling expected. Estimate — verify."
+    "status": "Refiling expected",
+    "notes": "Prior DRHP withdrawn; refiling expected. Estimate - verify."
   },
   {
     "company": "Flipkart",
     "sector": "Consumer / Retail",
     "board": "mainboard",
-    "issue_size_cr": 10000,
-    "status": "announced",
-    "notes": "Reported to be planning an India listing. Estimate — verify."
+    "issue_size_cr": 15000,
+    "status": "Deferred",
+    "notes": "India listing reportedly deferred (post-FY27); ~Rs15,000cr+ when it proceeds. Estimate - verify."
   }
 ]

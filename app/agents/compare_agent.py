@@ -15,6 +15,7 @@ from __future__ import annotations
 import glob
 import logging
 import os
+import shutil
 from pathlib import Path
 from typing import Optional
 
@@ -33,19 +34,38 @@ _SYSTEM_PROMPT = (
 
 
 def _find_cli() -> Optional[str]:
-    """Locate the latest claude.exe the SDK should drive (version-robust)."""
+    """Locate the claude CLI the SDK should drive, most-reliable source first.
+
+    1. The claude-agent-sdk's own bundled CLI (newer versions ship one).
+    2. The legacy Claude desktop-app install (older machines).
+    3. Anything named ``claude`` on PATH.
+    """
+    # 1. SDK-bundled CLI — sits next to the installed package.
+    try:
+        import claude_agent_sdk
+
+        pkg = Path(claude_agent_sdk.__file__).parent
+        for name in ("claude.exe", "claude"):
+            bundled = pkg / "_bundled" / name
+            if bundled.exists():
+                return str(bundled)
+    except Exception:
+        pass
+
+    # 2. Legacy desktop-app location: .../Claude/claude-code/<version>/claude.exe
     base = Path(os.path.expanduser("~")) / "AppData/Roaming/Claude/claude-code"
     candidates = glob.glob(str(base / "*" / "claude.exe"))
-    if not candidates:
-        return None
+    if candidates:
+        def ver_key(p: str):
+            try:
+                return tuple(int(x) for x in Path(p).parent.name.split("."))
+            except ValueError:
+                return (0,)
 
-    def ver_key(p: str):
-        try:
-            return tuple(int(x) for x in Path(p).parent.name.split("."))
-        except ValueError:
-            return (0,)
+        return max(candidates, key=ver_key)
 
-    return max(candidates, key=ver_key)
+    # 3. PATH.
+    return shutil.which("claude")
 
 
 def _stats(similar: list[dict]) -> dict:
