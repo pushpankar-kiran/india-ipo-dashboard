@@ -16,15 +16,20 @@ function pctCell(v) {
 }
 
 // ---- data loading ----
+function resetSelect(el) {
+  // Keep the first static "All …" option; drop any previously-added ones.
+  while (el.options.length > 1) el.remove(1);
+}
+
 async function loadMeta() {
   const m = await (await fetch("/api/meta")).json();
-  const sec = $("sector");
+  const sec = $("sector"); resetSelect(sec);
   m.sectors.forEach((s) => sec.add(new Option(s, s)));
-  const yr = $("year");
+  const yr = $("year"); resetSelect(yr);
   m.years.forEach((y) => yr.add(new Option(y, y)));
-  const band = $("size_band");
+  const band = $("size_band"); resetSelect(band);
   m.size_bands.forEach((b) => band.add(new Option(b, b)));
-  const bkt = $("bucket");
+  const bkt = $("bucket"); resetSelect(bkt);
   m.buckets.forEach((b) => bkt.add(new Option(`Last ${b}`, b)));
   const asOf = m.prices_as_of ? ` · prices as of ${fmtDate(m.prices_as_of)}` : "";
   $("subtitle").textContent = `${m.total} mainboard IPOs · 2021–2026${asOf}`;
@@ -312,8 +317,30 @@ function closeDrawer() {
   $("backdrop").hidden = true;
 }
 
+// ---- refresh all data from the server ----
+async function refreshAll() {
+  const btn = $("refreshBtn");
+  const label = $("refreshLabel");
+  btn.classList.add("spinning");
+  btn.disabled = true;
+  label.textContent = "Refreshing…";
+  try {
+    await Promise.all([loadMeta(), loadRows(), loadAnalytics(), loadUpcoming()]);
+    label.textContent = "Updated ✓";
+    setTimeout(() => { label.textContent = "Refresh"; }, 1800);
+  } catch (err) {
+    console.error("refresh failed", err);
+    label.textContent = "Retry";
+    setTimeout(() => { label.textContent = "Refresh"; }, 1800);
+  } finally {
+    btn.classList.remove("spinning");
+    btn.disabled = false;
+  }
+}
+
 // ---- wiring ----
 function init() {
+  $("refreshBtn").addEventListener("click", refreshAll);
   ["q", "sector", "year", "board", "size_band", "bucket", "sort"].forEach((id) => {
     $(id).addEventListener("input", loadRows);
     $(id).addEventListener("change", loadRows);

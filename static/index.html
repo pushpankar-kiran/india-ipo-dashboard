@@ -19,10 +19,15 @@
           <p id="subtitle">Loading dataset…</p>
         </div>
       </div>
-      <label class="bench-toggle">
-        <input type="checkbox" id="benchToggle">
-        <span>Benchmark-adjusted</span>
-      </label>
+      <div class="controls">
+        <button type="button" id="refreshBtn" class="refresh-btn" title="Reload latest data from the server">
+          <span class="ricon">↻</span> <span id="refreshLabel">Refresh</span>
+        </button>
+        <label class="bench-toggle">
+          <input type="checkbox" id="benchToggle">
+          <span>Benchmark-adjusted</span>
+        </label>
+      </div>
     </div>
   </header>
 
