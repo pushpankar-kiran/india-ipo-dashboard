@@ -10,7 +10,9 @@
     "close_date": "2026-12-07",
     "expected_listing_date": "2026-12-10",
     "status": "Listing 10 Dec",
-    "notes": "Closed (bid 3-7 Dec 2026), 100% OFS; lists 10 Dec. Verify on NSE/BSE."
+    "gmp": 215,
+    "subscription_overall": 85.95,
+    "notes": "Closed (bid 3-7 Dec 2026), 100% OFS; lists 10 Dec. Subscription/GMP as of close. Verify on NSE/BSE."
   },
   {
     "company": "Integris Medtech",
@@ -36,7 +38,9 @@
     "close_date": "2026-12-10",
     "expected_listing_date": "2026-12-15",
     "status": "Closes 10 Dec",
-    "notes": "Open; 100% fresh issue (CNC/laser machinery, Ahmedabad). Verify on NSE/BSE."
+    "gmp": 25,
+    "subscription_overall": 5.76,
+    "notes": "Open; 100% fresh issue (CNC/laser machinery). Subscription as of 9 Dec (interim). Verify on NSE/BSE."
   },
   {
     "company": "Milestone Gears",
@@ -49,7 +53,9 @@
     "close_date": "2026-12-10",
     "expected_listing_date": "2026-12-15",
     "status": "Closes 10 Dec",
-    "notes": "Open; fresh ~Rs800cr + OFS ~Rs175cr (auto gears). Verify on NSE/BSE."
+    "gmp": 5,
+    "subscription_overall": 0.20,
+    "notes": "Open; fresh ~Rs800cr + OFS ~Rs175cr (auto gears). Subscription as of 9 Dec (interim). Verify on NSE/BSE."
   },
   {
     "company": "InCred Holdings",
@@ -62,7 +68,9 @@
     "close_date": "2026-12-11",
     "expected_listing_date": "2026-12-16",
     "status": "Closes 11 Dec",
-    "notes": "Open; fresh ~Rs750cr + OFS ~Rs744cr (InCred Finance). Verify on NSE/BSE."
+    "gmp": 2,
+    "subscription_overall": 0.50,
+    "notes": "Open; fresh ~Rs750cr + OFS ~Rs744cr (InCred Finance). Subscription as of 9 Dec (interim). Verify on NSE/BSE."
   },
   {
     "company": "Veritas Finance",
@@ -75,7 +83,8 @@
     "close_date": "2026-12-11",
     "expected_listing_date": "2026-12-16",
     "status": "Closes 11 Dec",
-    "notes": "Open; fresh ~Rs900cr + OFS ~Rs284cr (small-ticket lending). Verify on NSE/BSE."
+    "subscription_overall": 0.05,
+    "notes": "Open; fresh ~Rs900cr + OFS ~Rs284cr (small-ticket lending). Subscription as of 9 Dec (interim). Verify on NSE/BSE."
   },
   {
     "company": "Social Worth Technologies (Fibe)",
@@ -88,6 +97,7 @@
     "close_date": "2026-12-14",
     "expected_listing_date": "2026-12-17",
     "status": "Closes 14 Dec",
+    "gmp": 7,
     "notes": "Fibe parent (digital lending); fresh ~Rs750cr + OFS ~Rs668cr. Verify on NSE/BSE."
   },
   {

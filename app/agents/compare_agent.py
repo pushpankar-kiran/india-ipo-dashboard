@@ -25,11 +25,13 @@ logger = logging.getLogger(__name__)
 
 _SYSTEM_PROMPT = (
     "You are a neutral equity IPO analyst. You will be given an upcoming Indian "
-    "IPO and a table of the most similar past IPOs with their ACTUAL returns. "
-    "Write a concise 2-3 sentence verdict on what the comparable set suggests. "
-    "Rules: use ONLY the numbers provided; never invent prices, targets, dates, "
-    "or subscription/GMP figures; do not give buy/sell/hold advice or a price "
-    "target; note explicitly when the comparables disagree or the sample is tiny."
+    "IPO and (where available) its live GMP and subscription, a transparent "
+    "heuristic's predicted listing gain, and a table of the most similar past "
+    "IPOs with their ACTUAL returns. Write a concise 2-3 sentence verdict. "
+    "Explain what the signals jointly suggest and whether they AGREE or CONFLICT "
+    "(e.g. strong GMP but weak subscription). Rules: use ONLY the numbers "
+    "provided; never invent prices, targets or figures; do not give "
+    "buy/sell/hold advice; note when the sample is tiny or signals are missing."
 )
 
 
@@ -89,7 +91,9 @@ def _table(similar: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def _fallback_verdict(upcoming: dict, similar: list[dict], stats: dict) -> str:
+def _fallback_verdict(
+    upcoming: dict, similar: list[dict], stats: dict, prediction: Optional[dict] = None
+) -> str:
     if not similar:
         return (
             "No closely comparable past IPOs were found in the dataset, so no "
@@ -98,24 +102,50 @@ def _fallback_verdict(upcoming: dict, similar: list[dict], stats: dict) -> str:
     ml = stats["median_listing"]
     mc = stats["median_current"]
     pp = stats["pct_positive_listing"]
-    parts = [
+    parts = []
+    if prediction and prediction.get("predicted_listing_gain") is not None:
+        parts.append(
+            f"Heuristic estimate: ~{prediction['predicted_listing_gain']:+.0f}% on listing "
+            f"({prediction['rating']}/5, {prediction['confidence']} confidence)."
+        )
+    parts.append(
         f"Across {stats['n']} comparable past IPO(s) in {upcoming.get('sector')}, "
         f"the median listing gain was {ml if ml is not None else 'n/a'}% and the "
         f"median return since issue was {mc if mc is not None else 'n/a'}%."
-    ]
+    )
     if pp is not None:
         parts.append(f"{pp:.0f}% of them opened above their issue price.")
     parts.append("(Deterministic summary — AI verdict unavailable.)")
     return " ".join(parts)
 
 
-async def generate_verdict(upcoming: dict, similar: list[dict], model: str = "sonnet") -> dict:
+def _signals_block(upcoming: dict, prediction: Optional[dict]) -> str:
+    lines = []
+    gmp = upcoming.get("gmp")
+    sub = upcoming.get("subscription_overall")
+    lines.append(f"GMP: {('Rs' + str(gmp)) if gmp is not None else 'n/a'}")
+    lines.append(f"Overall subscription: {(str(sub) + 'x') if sub is not None else 'n/a'}")
+    if prediction and prediction.get("predicted_listing_gain") is not None:
+        lines.append(
+            f"Heuristic predicted listing gain: {prediction['predicted_listing_gain']:+.1f}% "
+            f"(range {prediction['low']:+.0f}..{prediction['high']:+.0f}%), "
+            f"rating {prediction['rating']}/5, confidence {prediction['confidence']}"
+        )
+    return " | ".join(lines)
+
+
+async def generate_verdict(
+    upcoming: dict,
+    similar: list[dict],
+    prediction: Optional[dict] = None,
+    model: str = "sonnet",
+) -> dict:
     """Return {'verdict', 'source', 'model', 'stats'} for an upcoming IPO."""
     stats = _stats(similar)
     result = {"stats": stats, "model": None, "source": "fallback"}
 
     if not similar:
-        result["verdict"] = _fallback_verdict(upcoming, similar, stats)
+        result["verdict"] = _fallback_verdict(upcoming, similar, stats, prediction)
         return result
 
     try:
@@ -127,18 +157,19 @@ async def generate_verdict(upcoming: dict, similar: list[dict], model: str = "so
         )
     except ImportError:
         logger.info("claude_agent_sdk not installed; using fallback verdict")
-        result["verdict"] = _fallback_verdict(upcoming, similar, stats)
+        result["verdict"] = _fallback_verdict(upcoming, similar, stats, prediction)
         return result
 
     cli = _find_cli()
     if not cli:
         logger.warning("claude.exe not found; using fallback verdict")
-        result["verdict"] = _fallback_verdict(upcoming, similar, stats)
+        result["verdict"] = _fallback_verdict(upcoming, similar, stats, prediction)
         return result
 
     prompt = (
         f"UPCOMING IPO: {upcoming.get('company')} | sector {upcoming.get('sector')} "
         f"| board {upcoming.get('board')} | issue size ~Rs{upcoming.get('issue_size_cr')} cr\n\n"
+        f"LIVE SIGNALS: {_signals_block(upcoming, prediction)}\n\n"
         f"MOST SIMILAR PAST IPOs (actual outcomes):\n{_table(similar)}\n\n"
         "Write the 2-3 sentence verdict."
     )
@@ -168,5 +199,5 @@ async def generate_verdict(upcoming: dict, similar: list[dict], model: str = "so
     except Exception as exc:  # auth expired, timeout, subprocess error, etc.
         logger.warning("AI verdict failed (%s); using fallback", exc)
 
-    result["verdict"] = _fallback_verdict(upcoming, similar, stats)
+    result["verdict"] = _fallback_verdict(upcoming, similar, stats, prediction)
     return result

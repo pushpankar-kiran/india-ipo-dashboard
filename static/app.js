@@ -165,6 +165,9 @@ function openUpcomingDrawer(id) {
     </div>
     ${u.notes ? `<div class="note">${esc(u.notes)}</div>` : ""}
 
+    <div class="d-sec">Predicted listing · heuristic</div>
+    ${predictionBlock(u)}
+
     <div class="d-sec">Most similar past IPOs</div>
     ${rows ? `<table class="cptable">
       <thead><tr><th>Company</th><th>Listing</th><th>Since issue</th><th>Match</th></tr></thead>
@@ -180,6 +183,36 @@ function openUpcomingDrawer(id) {
   $("verdictBtn").addEventListener("click", () => runVerdict(id));
   $("drawer").hidden = false;
   $("backdrop").hidden = false;
+}
+
+function stars(n) {
+  if (!n) return "—";
+  return "★".repeat(n) + "☆".repeat(5 - n);
+}
+
+function predictionBlock(u) {
+  const p = u.prediction;
+  const sub = u.subscription_overall;
+  const gmp = u.gmp;
+  const sigLine = `GMP ${gmp != null ? "₹" + gmp : "—"} · Subscription ${sub != null ? sub + "×" : "—"}`;
+  if (!p || p.predicted_listing_gain == null) {
+    return `<div class="note">Not enough live signals yet (${esc(sigLine)}) to estimate a listing gain. The comparables below still apply.</div>`;
+  }
+  const g = p.predicted_listing_gain;
+  const cls = g >= 0 ? "pos" : "neg";
+  const factors = (p.factors || []).map((f) =>
+    `<li>${esc(f.signal)} <b>${esc(f.value)}</b> → ${fmtPct(f.implies) ?? "—"}</li>`).join("");
+  return `
+    <div class="pred">
+      <div class="pred-top">
+        <div class="pred-stars" title="${p.rating}/5">${stars(p.rating)}</div>
+        <div class="pred-gain ${cls}">${fmtPct(g)}<span class="pred-range">range ${fmtPct(p.low)} … ${fmtPct(p.high)}</span></div>
+        <div class="pred-conf">${esc(p.confidence)} confidence</div>
+      </div>
+      <div class="pred-sig">${esc(sigLine)}</div>
+      ${factors ? `<ul class="pred-factors">${factors}</ul>` : ""}
+      <div class="verdict-note">${esc(p.disclaimer || "")}</div>
+    </div>`;
 }
 
 async function runVerdict(id) {

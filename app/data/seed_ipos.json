@@ -106,5 +106,11 @@
   { "company": "Dhoot Transmission", "ticker": "DHOOTTRANS.NS", "sector": "Automobile / Auto Ancillary", "board": "mainboard", "issue_price": 871, "listing_date": "2026-08-17" },
   { "company": "Tempsens Instruments", "ticker": "TEMPSENS.NS", "sector": "Industrials / Instruments", "board": "mainboard", "issue_price": 300, "listing_date": "2026-08-28" },
   { "company": "Augmont Enterprises", "ticker": "AUGMONT.NS", "sector": "Consumer / Gold", "board": "mainboard", "issue_price": 788, "listing_date": "2026-08-31" },
-  { "company": "Symbiotec Pharmalab", "ticker": "SYMBIOTEC.NS", "sector": "Healthcare / Pharma", "board": "mainboard", "issue_price": 988, "listing_date": "2026-09-01" }
+  { "company": "Symbiotec Pharmalab", "ticker": "SYMBIOTEC.NS", "sector": "Healthcare / Pharma", "board": "mainboard", "issue_price": 988, "listing_date": "2026-09-01" },
+  { "company": "HD Fire Protect", "ticker": "HDFIRE.NS", "sector": "Industrials / Fire Safety", "board": "mainboard", "issue_price": 271, "listing_date": "2026-10-21" },
+  { "company": "Fusion CX", "ticker": "FUSIONCX.NS", "sector": "Technology / BPM", "board": "mainboard", "issue_price": 289, "listing_date": "2026-10-22" },
+  { "company": "Tonbo Imaging India", "ticker": "TONBO.NS", "sector": "Industrials / Defence", "board": "mainboard", "issue_price": 700, "listing_date": "2026-10-23" },
+  { "company": "Zetwerk Manufacturing", "ticker": "ZETWERK.NS", "sector": "Industrials / Manufacturing", "board": "mainboard", "issue_price": 151, "listing_date": "2026-10-23" },
+  { "company": "Bonfiglioli Transmissions", "ticker": "BONFIG.NS", "sector": "Industrials / Machinery", "board": "mainboard", "issue_price": 586, "listing_date": "2026-10-23" },
+  { "company": "Foodlink F&B Holdings", "ticker": "FOODLINK.NS", "sector": "Consumer / Catering", "board": "mainboard", "issue_price": 191, "listing_date": "2026-12-03" }
 ]

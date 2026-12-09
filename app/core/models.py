@@ -124,6 +124,7 @@ class UpcomingIPO(SQLModel, table=True):
 
     # announced -> open -> closed -> listed / withdrawn
     status: str = Field(default="announced", index=True)
-    gmp: Optional[float] = None  # latest grey-market premium, if known
+    gmp: Optional[float] = None  # latest grey-market premium in ₹, if known
+    subscription_overall: Optional[float] = None  # overall times-subscribed, if known
     notes: Optional[str] = None
 

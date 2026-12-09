@@ -16,6 +16,7 @@ from sqlmodel import Session, select
 from app.agents import compare_agent
 from app.core import analytics as analytics_svc
 from app.core import calculations as calc
+from app.core import prediction as prediction_svc
 from app.core import similarity as sim
 from app.core import validation as validation_svc
 from app.core.models import IPO, UpcomingIPO
@@ -195,7 +196,27 @@ def _upcoming_target(u: UpcomingIPO) -> dict:
         "sector": u.sector,
         "board": u.board.value,
         "issue_size_cr": u.issue_size_cr,
+        "gmp": u.gmp,
+        "subscription_overall": u.subscription_overall,
     }
+
+
+def _price_mid(u: UpcomingIPO) -> Optional[float]:
+    if u.price_band_min and u.price_band_max:
+        return (u.price_band_min + u.price_band_max) / 2.0
+    return u.price_band_max or u.price_band_min
+
+
+def _prediction_for(u: UpcomingIPO, similar: list[dict]) -> dict:
+    """Run the deterministic listing-gain heuristic for an upcoming IPO."""
+    listing = [s.get("listing_gain") for s in similar]
+    return prediction_svc.predict(
+        subscription=u.subscription_overall,
+        gmp_rupees=u.gmp,
+        issue_price=_price_mid(u),
+        comp_median_listing=calc.median_or_none(listing),
+        comp_pct_positive=calc.pct_positive(listing),
+    )
 
 
 def _upcoming_summary(u: UpcomingIPO, similar: list[dict]) -> dict:
@@ -215,8 +236,10 @@ def _upcoming_summary(u: UpcomingIPO, similar: list[dict]) -> dict:
         ),
         "status": u.status,
         "gmp": u.gmp,
+        "subscription_overall": u.subscription_overall,
         "notes": u.notes,
         "similar": similar,
+        "prediction": _prediction_for(u, similar),
     }
 
 
@@ -241,7 +264,10 @@ async def upcoming_verdict(uid: int, session: Session = Depends(get_session)) ->
     if not u:
         raise HTTPException(status_code=404, detail="Upcoming IPO not found")
     similar = sim.rank_similar(_upcoming_target(u), _candidate_rows(session), n=5)
-    return await compare_agent.generate_verdict(_upcoming_target(u), similar)
+    pred = _prediction_for(u, similar)
+    result = await compare_agent.generate_verdict(_upcoming_target(u), similar, prediction=pred)
+    result["prediction"] = pred
+    return result
 
 
 @router.get("/analytics")

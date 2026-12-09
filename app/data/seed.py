@@ -106,6 +106,7 @@ def load_upcoming() -> None:
             ipo.expected_listing_date = _parse_date(rec.get("expected_listing_date"))
             ipo.status = rec.get("status", "announced")
             ipo.gmp = rec.get("gmp")
+            ipo.subscription_overall = rec.get("subscription_overall")
             ipo.notes = rec.get("notes")
             session.add(ipo)
         session.commit()
