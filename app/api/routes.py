@@ -243,18 +243,27 @@ def _upcoming_summary(u: UpcomingIPO, similar: list[dict]) -> dict:
     }
 
 
+def _is_open(u: UpcomingIPO) -> bool:
+    """True if the IPO is accepting subscriptions today (open_date..close_date)."""
+    today = date.today()
+    return bool(u.open_date and u.close_date and u.open_date <= today <= u.close_date)
+
+
 @router.get("/upcoming")
-def list_upcoming(session: Session = Depends(get_session)) -> dict:
+def list_upcoming(
+    session: Session = Depends(get_session),
+    show: str = Query("open", description="open = only IPOs open for subscription now; all = every row"),
+) -> dict:
     ups = list(session.exec(select(UpcomingIPO)))
+    if show != "all":
+        ups = [u for u in ups if _is_open(u)]
     candidates = _candidate_rows(session)
     results = [
         _upcoming_summary(u, sim.rank_similar(_upcoming_target(u), candidates, n=5))
         for u in ups
     ]
-    # Soonest-listing (those with an expected date) first; undated names last.
-    results.sort(
-        key=lambda r: (r["expected_listing_date"] is None, r["expected_listing_date"] or "")
-    )
+    # Soonest to close first.
+    results.sort(key=lambda r: (r["close_date"] is None, r["close_date"] or ""))
     return {"count": len(results), "results": results}
 
 

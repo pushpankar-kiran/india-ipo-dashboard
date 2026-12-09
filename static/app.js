@@ -117,8 +117,9 @@ async function loadUpcoming() {
   const data = await (await fetch("/api/upcoming")).json();
   const grid = $("upGrid");
   grid.innerHTML = "";
+  $("upcoming").hidden = false;
   if (!data.count) {
-    $("upcoming").hidden = true;
+    grid.innerHTML = `<div class="note">No IPOs are open for subscription right now. Check back when the next one opens.</div>`;
     return;
   }
   data.results.forEach((u) => {
