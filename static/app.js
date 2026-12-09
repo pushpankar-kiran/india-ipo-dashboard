@@ -248,7 +248,7 @@ async function runVerdict(id) {
           <span>n=${s.n ?? "—"}</span>
           <span>median listing ${fmtPct(s.median_listing) ?? "—"}</span>
           <span>median since issue ${fmtPct(s.median_current) ?? "—"}</span>
-          <span>${s.pct_positive_listing != null ? s.pct_positive_listing.toFixed(0) + "% positive" : ""}</span>
+          <span>${s.positive_of ? s.positive_count + " of " + s.positive_of + " opened positive" : ""}</span>
         </div>
       </div>
       <div class="verdict-note">Grounded in the comparables above. Not investment advice.</div>`;

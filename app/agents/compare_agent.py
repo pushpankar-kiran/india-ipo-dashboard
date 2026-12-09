@@ -73,11 +73,15 @@ def _find_cli() -> Optional[str]:
 def _stats(similar: list[dict]) -> dict:
     listing = [r.get("listing_gain") for r in similar]
     current = [r.get("current_return") for r in similar]
+    present = [v for v in listing if v is not None]
     return {
         "n": len(similar),
         "median_listing": calc.median_or_none(listing),
         "median_current": calc.median_or_none(current),
         "pct_positive_listing": calc.pct_positive(listing),
+        # Count form, so a 5-IPO sample isn't shown as a falsely precise %.
+        "positive_count": sum(1 for v in present if v > 0),
+        "positive_of": len(present),
     }
 
 
@@ -113,8 +117,10 @@ def _fallback_verdict(
         f"the median listing gain was {ml if ml is not None else 'n/a'}% and the "
         f"median return since issue was {mc if mc is not None else 'n/a'}%."
     )
-    if pp is not None:
-        parts.append(f"{pp:.0f}% of them opened above their issue price.")
+    if stats.get("positive_of"):
+        parts.append(
+            f"{stats['positive_count']} of {stats['positive_of']} opened above their issue price."
+        )
     parts.append("(Deterministic summary — AI verdict unavailable.)")
     return " ".join(parts)
 
