@@ -61,6 +61,26 @@ def subscription_to_gain(sub: Optional[float]) -> Optional[float]:
     return 40.0
 
 
+def _outlook(rating: int, confidence: str, sub: Optional[float]) -> tuple[str, str]:
+    """A plain-language read of the LISTING-DAY signals (not investment advice).
+
+    Returns (text, tone) where tone is good | neutral | warn, describing the
+    expected debut — never a buy/sell/apply recommendation.
+    """
+    if sub is not None and sub < 1:
+        return ("Weak demand so far — soft debut signals, treat with caution.", "warn")
+    text, tone = {
+        5: ("Signals point to a strong listing-day debut.", "good"),
+        4: ("Signals lean positive for the debut.", "good"),
+        3: ("Signals are moderate and mixed.", "neutral"),
+        2: ("Signals are soft for the debut.", "warn"),
+        1: ("Signals point to a weak debut.", "warn"),
+    }.get(rating, ("Not enough signal to read the debut.", "neutral"))
+    if confidence == "low":
+        text += " Based on limited data."
+    return text, tone
+
+
 def _rating(gain: float, sub: Optional[float]) -> int:
     """Map a predicted gain to 1–5 stars; undersubscribed issues are capped."""
     if gain <= -5:
@@ -112,6 +132,8 @@ def predict(
             "rating": None,
             "confidence": "none",
             "factors": [],
+            "outlook": "Not enough signal to read the debut.",
+            "outlook_tone": "neutral",
             "disclaimer": "No GMP, subscription or comparable data — no prediction.",
         }
 
@@ -130,13 +152,17 @@ def predict(
         confidence = "low"
 
     band = {"high": 8.0, "medium": 12.0, "low": 18.0}[confidence]
+    rating = _rating(gain, subscription)
+    outlook, outlook_tone = _outlook(rating, confidence, subscription)
 
     return {
         "predicted_listing_gain": calc.clamp_round(gain, 1),
         "low": calc.clamp_round(gain - band, 1),
         "high": calc.clamp_round(gain + band, 1),
-        "rating": _rating(gain, subscription),
+        "rating": rating,
         "confidence": confidence,
         "factors": factors,
-        "disclaimer": "Transparent heuristic from GMP + subscription + comparables. Not financial advice.",
+        "outlook": outlook,
+        "outlook_tone": outlook_tone,
+        "disclaimer": "Transparent heuristic from GMP + subscription + comparables. Not investment advice.",
     }

@@ -217,6 +217,7 @@ function predictionBlock(u) {
   const cls = g >= 0 ? "pos" : "neg";
   const factors = (p.factors || []).map((f) =>
     `<li>${esc(f.signal)} <b>${esc(f.value)}</b> → ${fmtPct(f.implies) ?? "—"}</li>`).join("");
+  const tone = p.outlook_tone || "neutral";
   return `
     <div class="pred">
       <div class="pred-top">
@@ -224,6 +225,7 @@ function predictionBlock(u) {
         <div class="pred-gain ${cls}">${fmtPct(g)}<span class="pred-range">range ${fmtPct(p.low)} … ${fmtPct(p.high)}</span></div>
         <div class="pred-conf">${esc(p.confidence)} confidence</div>
       </div>
+      ${p.outlook ? `<div class="pred-outlook tone-${esc(tone)}">${esc(p.outlook)}</div>` : ""}
       <div class="pred-sig">${esc(sigLine)}</div>
       ${factors ? `<ul class="pred-factors">${factors}</ul>` : ""}
       <div class="verdict-note">${esc(p.disclaimer || "")}</div>

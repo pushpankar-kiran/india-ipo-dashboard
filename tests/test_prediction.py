@@ -55,6 +55,24 @@ class TestPredict:
         assert r["predicted_listing_gain"] <= 120
         assert r["low"] < r["predicted_listing_gain"] < r["high"]
 
+    def test_outlook_strong(self):
+        r = pred.predict(subscription=60, gmp_rupees=215, issue_price=657, comp_median_listing=25.0)
+        assert r["outlook_tone"] == "good"
+        assert "debut" in r["outlook"].lower()
+
+    def test_outlook_undersubscribed_warns(self):
+        r = pred.predict(subscription=0.2, comp_median_listing=40.0)
+        assert r["outlook_tone"] == "warn"
+        assert "caution" in r["outlook"].lower()
+
+    def test_outlook_is_not_buy_sell_advice(self):
+        # The outlook must never tell the user to buy/apply/sell/invest.
+        for kw in ("subscription", "gmp_rupees"):
+            pass
+        r = pred.predict(subscription=10, gmp_rupees=20, issue_price=150, comp_median_listing=12.0)
+        banned = ["invest", "buy", "sell", "apply", "avoid"]
+        assert not any(b in r["outlook"].lower() for b in banned)
+
     def test_factors_present(self):
         r = pred.predict(subscription=5, gmp_rupees=10, issue_price=100, comp_median_listing=8)
         signals = {f["signal"] for f in r["factors"]}
