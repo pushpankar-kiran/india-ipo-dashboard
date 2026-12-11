@@ -1,63 +1,5 @@
 [
   {
-    "company": "Encube Ethicals",
-    "sector": "Healthcare / Pharma",
-    "board": "mainboard",
-    "price_band_min": 625,
-    "price_band_max": 657,
-    "issue_size_cr": 2831,
-    "open_date": "2026-12-03",
-    "close_date": "2026-12-07",
-    "expected_listing_date": "2026-12-10",
-    "status": "Listing 10 Dec",
-    "gmp": 215,
-    "subscription_overall": 85.95,
-    "notes": "Closed (bid 3-7 Dec 2026), 100% OFS; lists 10 Dec. Subscription/GMP as of close. Verify on NSE/BSE."
-  },
-  {
-    "company": "Integris Medtech",
-    "sector": "Healthcare / Medtech",
-    "board": "mainboard",
-    "price_band_min": 450,
-    "price_band_max": 473,
-    "issue_size_cr": 1113,
-    "open_date": "2026-12-04",
-    "close_date": "2026-12-08",
-    "expected_listing_date": "2026-12-11",
-    "status": "Listing 11 Dec",
-    "notes": "Closed (bid 4-8 Dec 2026); fresh ~Rs600cr + OFS ~Rs513cr; lists 11 Dec. Verify on NSE/BSE."
-  },
-  {
-    "company": "Mehta Hitech Industries",
-    "sector": "Industrials / Machinery",
-    "board": "mainboard",
-    "price_band_min": 225,
-    "price_band_max": 240,
-    "issue_size_cr": 154,
-    "open_date": "2026-12-08",
-    "close_date": "2026-12-10",
-    "expected_listing_date": "2026-12-15",
-    "status": "Closes 10 Dec",
-    "gmp": 25,
-    "subscription_overall": 5.76,
-    "notes": "Open; 100% fresh issue (CNC/laser machinery). Subscription as of 9 Dec (interim). Verify on NSE/BSE."
-  },
-  {
-    "company": "Milestone Gears",
-    "sector": "Automobile / Auto Ancillary",
-    "board": "mainboard",
-    "price_band_min": 211,
-    "price_band_max": 222,
-    "issue_size_cr": 975,
-    "open_date": "2026-12-08",
-    "close_date": "2026-12-10",
-    "expected_listing_date": "2026-12-15",
-    "status": "Closes 10 Dec",
-    "gmp": 5,
-    "subscription_overall": 0.20,
-    "notes": "Open; fresh ~Rs800cr + OFS ~Rs175cr (auto gears). Subscription as of 9 Dec (interim). Verify on NSE/BSE."
-  },
-  {
     "company": "InCred Holdings",
     "sector": "Financials / NBFC",
     "board": "mainboard",
@@ -69,8 +11,8 @@
     "expected_listing_date": "2026-12-16",
     "status": "Closes 11 Dec",
     "gmp": 2,
-    "subscription_overall": 0.50,
-    "notes": "Open; fresh ~Rs750cr + OFS ~Rs744cr (InCred Finance). Subscription as of 9 Dec (interim). Verify on NSE/BSE."
+    "subscription_overall": 1.05,
+    "notes": "Open (last day); fresh ~Rs750cr + OFS ~Rs744cr (InCred Finance). Subscription as of 11 Dec. Verify on NSE/BSE."
   },
   {
     "company": "Veritas Finance",
@@ -83,8 +25,8 @@
     "close_date": "2026-12-11",
     "expected_listing_date": "2026-12-16",
     "status": "Closes 11 Dec",
-    "subscription_overall": 0.05,
-    "notes": "Open; fresh ~Rs900cr + OFS ~Rs284cr (small-ticket lending). Subscription as of 9 Dec (interim). Verify on NSE/BSE."
+    "subscription_overall": 0.47,
+    "notes": "Open (last day); fresh ~Rs900cr + OFS ~Rs284cr (small-ticket lending). Subscription as of 11 Dec. Verify on NSE/BSE."
   },
   {
     "company": "Social Worth Technologies (Fibe)",
@@ -98,7 +40,8 @@
     "expected_listing_date": "2026-12-17",
     "status": "Closes 14 Dec",
     "gmp": 7,
-    "notes": "Fibe parent (digital lending); fresh ~Rs750cr + OFS ~Rs668cr. Verify on NSE/BSE."
+    "subscription_overall": 0.33,
+    "notes": "Fibe parent (digital lending); fresh ~Rs750cr + OFS ~Rs668cr. Subscription as of 11 Dec. Verify on NSE/BSE."
   },
   {
     "company": "Lalbaba Engineering",
@@ -111,7 +54,8 @@
     "close_date": "2026-12-14",
     "expected_listing_date": "2026-12-17",
     "status": "Closes 14 Dec",
-    "notes": "Fresh ~Rs680cr + OFS ~Rs287cr. Verify on NSE/BSE."
+    "subscription_overall": 0.74,
+    "notes": "Fresh ~Rs680cr + OFS ~Rs287cr. Subscription as of 11 Dec. Verify on NSE/BSE."
   },
   {
     "company": "Oravel Stays (OYO)",
@@ -124,6 +68,21 @@
     "close_date": "2026-12-15",
     "expected_listing_date": "2026-12-18",
     "status": "Closes 15 Dec",
-    "notes": "100% fresh issue (down from Rs6,650cr first draft). Verify on NSE/BSE."
+    "subscription_overall": 0.15,
+    "notes": "100% fresh issue (down from Rs6,650cr first draft). Subscription as of 11 Dec. Verify on NSE/BSE."
+  },
+  {
+    "company": "Atomberg Technologies",
+    "sector": "Consumer / Appliances",
+    "board": "mainboard",
+    "price_band_min": 120,
+    "price_band_max": 127,
+    "issue_size_cr": 1330,
+    "open_date": "2026-12-11",
+    "close_date": "2026-12-15",
+    "expected_listing_date": "2026-12-18",
+    "status": "Closes 15 Dec",
+    "subscription_overall": 0.55,
+    "notes": "BLDC fans, kitchen appliances & smart locks; fresh ~Rs425cr + OFS ~Rs905cr. Subscription as of 11 Dec. Verify on NSE/BSE."
   }
 ]

@@ -112,5 +112,7 @@
   { "company": "Tonbo Imaging India", "ticker": "TONBO.NS", "sector": "Industrials / Defence", "board": "mainboard", "issue_price": 700, "listing_date": "2026-10-23" },
   { "company": "Zetwerk Manufacturing", "ticker": "ZETWERK.NS", "sector": "Industrials / Manufacturing", "board": "mainboard", "issue_price": 151, "listing_date": "2026-10-23" },
   { "company": "Bonfiglioli Transmissions", "ticker": "BONFIG.NS", "sector": "Industrials / Machinery", "board": "mainboard", "issue_price": 586, "listing_date": "2026-10-23" },
-  { "company": "Foodlink F&B Holdings", "ticker": "FOODLINK.NS", "sector": "Consumer / Catering", "board": "mainboard", "issue_price": 191, "listing_date": "2026-12-03" }
+  { "company": "Foodlink F&B Holdings", "ticker": "FOODLINK.NS", "sector": "Consumer / Catering", "board": "mainboard", "issue_price": 191, "listing_date": "2026-12-03" },
+  { "company": "Encube Ethicals", "ticker": "ENCUBE.NS", "sector": "Healthcare / Pharma", "board": "mainboard", "issue_price": 657, "issue_size_cr": 2831, "listing_date": "2026-12-10" },
+  { "company": "Integris Medtech", "ticker": "INTEGRIS.NS", "sector": "Healthcare / Medtech", "board": "mainboard", "issue_price": 473, "issue_size_cr": 1113, "listing_date": "2026-12-11" }
 ]
