@@ -9,10 +9,10 @@
     "open_date": "2026-12-09",
     "close_date": "2026-12-11",
     "expected_listing_date": "2026-12-16",
-    "status": "Closes 11 Dec",
+    "status": "Lists 16 Dec",
     "gmp": 2,
     "subscription_overall": 1.05,
-    "notes": "Open (last day); fresh ~Rs750cr + OFS ~Rs744cr (InCred Finance). Subscription as of 11 Dec. Verify on NSE/BSE."
+    "notes": "Closed 11 Dec (final ~1.05x); lists 16 Dec. Verify on NSE/BSE."
   },
   {
     "company": "Veritas Finance",
@@ -24,9 +24,9 @@
     "open_date": "2026-12-09",
     "close_date": "2026-12-11",
     "expected_listing_date": "2026-12-16",
-    "status": "Closes 11 Dec",
+    "status": "Lists 16 Dec",
     "subscription_overall": 0.47,
-    "notes": "Open (last day); fresh ~Rs900cr + OFS ~Rs284cr (small-ticket lending). Subscription as of 11 Dec. Verify on NSE/BSE."
+    "notes": "Closed 11 Dec (undersubscribed ~0.47x); lists 16 Dec. Verify on NSE/BSE."
   },
   {
     "company": "Social Worth Technologies (Fibe)",
@@ -40,8 +40,8 @@
     "expected_listing_date": "2026-12-17",
     "status": "Closes 14 Dec",
     "gmp": 7,
-    "subscription_overall": 0.33,
-    "notes": "Fibe parent (digital lending); fresh ~Rs750cr + OFS ~Rs668cr. Subscription as of 11 Dec. Verify on NSE/BSE."
+    "subscription_overall": 0.38,
+    "notes": "Fibe parent (digital lending); fresh ~Rs750cr + OFS ~Rs668cr. Subscription as of 12 Dec. Verify on NSE/BSE."
   },
   {
     "company": "Lalbaba Engineering",
@@ -54,8 +54,8 @@
     "close_date": "2026-12-14",
     "expected_listing_date": "2026-12-17",
     "status": "Closes 14 Dec",
-    "subscription_overall": 0.74,
-    "notes": "Fresh ~Rs680cr + OFS ~Rs287cr. Subscription as of 11 Dec. Verify on NSE/BSE."
+    "subscription_overall": 1.53,
+    "notes": "Fresh ~Rs680cr + OFS ~Rs287cr. Subscription as of 12 Dec. Verify on NSE/BSE."
   },
   {
     "company": "Oravel Stays (OYO)",
@@ -68,8 +68,8 @@
     "close_date": "2026-12-15",
     "expected_listing_date": "2026-12-18",
     "status": "Closes 15 Dec",
-    "subscription_overall": 0.15,
-    "notes": "100% fresh issue (down from Rs6,650cr first draft). Subscription as of 11 Dec. Verify on NSE/BSE."
+    "subscription_overall": 0.40,
+    "notes": "100% fresh issue (down from Rs6,650cr first draft). Subscription as of 12 Dec. Verify on NSE/BSE."
   },
   {
     "company": "Atomberg Technologies",
@@ -82,7 +82,7 @@
     "close_date": "2026-12-15",
     "expected_listing_date": "2026-12-18",
     "status": "Closes 15 Dec",
-    "subscription_overall": 0.55,
-    "notes": "BLDC fans, kitchen appliances & smart locks; fresh ~Rs425cr + OFS ~Rs905cr. Subscription as of 11 Dec. Verify on NSE/BSE."
+    "subscription_overall": 2.00,
+    "notes": "BLDC fans, kitchen appliances & smart locks; fresh ~Rs425cr + OFS ~Rs905cr. Subscription as of 12 Dec. Verify on NSE/BSE."
   }
 ]
