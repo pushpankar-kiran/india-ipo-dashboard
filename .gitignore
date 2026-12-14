@@ -23,3 +23,6 @@ venv/
 Thumbs.db
 .vscode/
 .idea/
+
+# Internal working notes — not for the public repo
+SESSION_HANDOFF.md
