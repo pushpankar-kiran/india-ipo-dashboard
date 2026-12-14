@@ -40,8 +40,8 @@
     "expected_listing_date": "2026-12-17",
     "status": "Closes 14 Dec",
     "gmp": 7,
-    "subscription_overall": 0.38,
-    "notes": "Fibe parent (digital lending); fresh ~Rs750cr + OFS ~Rs668cr. Subscription as of 12 Dec. Verify on NSE/BSE."
+    "subscription_overall": 2.73,
+    "notes": "Fibe parent (digital lending); fresh ~Rs750cr + OFS ~Rs668cr. Subscription as of 14 Dec (last day). Verify on NSE/BSE."
   },
   {
     "company": "Lalbaba Engineering",
@@ -54,8 +54,8 @@
     "close_date": "2026-12-14",
     "expected_listing_date": "2026-12-17",
     "status": "Closes 14 Dec",
-    "subscription_overall": 1.53,
-    "notes": "Fresh ~Rs680cr + OFS ~Rs287cr. Subscription as of 12 Dec. Verify on NSE/BSE."
+    "subscription_overall": 62.12,
+    "notes": "Fresh ~Rs680cr + OFS ~Rs287cr. Subscription as of 14 Dec (last day, heavily oversubscribed). Verify on NSE/BSE."
   },
   {
     "company": "Oravel Stays (OYO)",
@@ -68,8 +68,8 @@
     "close_date": "2026-12-15",
     "expected_listing_date": "2026-12-18",
     "status": "Closes 15 Dec",
-    "subscription_overall": 0.40,
-    "notes": "100% fresh issue (down from Rs6,650cr first draft). Subscription as of 12 Dec. Verify on NSE/BSE."
+    "subscription_overall": 0.71,
+    "notes": "100% fresh issue (down from Rs6,650cr first draft). Subscription as of 14 Dec. Verify on NSE/BSE."
   },
   {
     "company": "Atomberg Technologies",
@@ -82,7 +82,33 @@
     "close_date": "2026-12-15",
     "expected_listing_date": "2026-12-18",
     "status": "Closes 15 Dec",
-    "subscription_overall": 2.00,
-    "notes": "BLDC fans, kitchen appliances & smart locks; fresh ~Rs425cr + OFS ~Rs905cr. Subscription as of 12 Dec. Verify on NSE/BSE."
+    "subscription_overall": 15.49,
+    "notes": "BLDC fans, kitchen appliances & smart locks; fresh ~Rs425cr + OFS ~Rs905cr. Subscription as of 14 Dec. Verify on NSE/BSE."
+  },
+  {
+    "company": "Svatantra Microfin",
+    "sector": "Financials / NBFC",
+    "board": "mainboard",
+    "price_band_min": 104,
+    "price_band_max": 110,
+    "issue_size_cr": 2115,
+    "open_date": "2026-12-16",
+    "close_date": "2026-12-18",
+    "expected_listing_date": "2026-12-23",
+    "status": "Opens 16 Dec",
+    "notes": "India's #2 microfinance lender; fresh ~Rs1,365cr + OFS ~Rs750cr. Verify on NSE/BSE."
+  },
+  {
+    "company": "Sillverton Industries",
+    "sector": "Materials / Paper",
+    "board": "mainboard",
+    "price_band_min": 68,
+    "price_band_max": 72,
+    "issue_size_cr": 425,
+    "open_date": "2026-12-16",
+    "close_date": "2026-12-18",
+    "expected_listing_date": "2026-12-23",
+    "status": "Opens 16 Dec",
+    "notes": "Specialty paper & paper-based packaging (UP); fresh ~Rs256cr + OFS ~Rs169cr. Verify on NSE/BSE."
   }
 ]
